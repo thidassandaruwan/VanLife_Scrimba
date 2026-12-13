@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+img{
+    object-fit: cover;
+}
+
 html, body{
     font-family: "Inter", sans-serif;
     background-color: #252525;
@@ -269,7 +273,7 @@ a{
 /* ###################################### */
 /* vans page */
 .vanspage{
-    padding: 0px 10px;
+    padding: 10px 10px 30px 10px;
 }
 
 @media (min-width: 768px){
@@ -278,12 +282,15 @@ a{
     }
 }
 
-.vanpage-title{
-    margin: 10px 0px 20px 0px;
+@media (min-width: 768px){
+    .vanpage-title{
+        margin-top: 20px;
+    }
 }
 
 /* filter section */
 .filter-section{
+    margin-top: 20px;
     display: flex;
     gap: 10px;
 }
@@ -367,6 +374,57 @@ a{
     background-color: #FFEAD0;
 }
 
+.van-listing-section{
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 50px;
+}
+
+@media (min-width: 768px) {
+    .van-listing-section {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.van-listing-card{
+    padding-bottom: 15px;
+}
+
+.card-img{
+    aspect-ratio: 1/1;
+    width: 100%;
+}
+
+.card-title-row{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-title{
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.rate-details{
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+}
+
+.rate-details > :first-child{
+    display: inline-block;
+    padding-top: 15px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.rate-details > :last-child{
+    font-size: 0.9rem;
+}
 
 /* ###################################### */
 

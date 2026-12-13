@@ -1,10 +1,13 @@
 import { useState } from "react";
-import CategoryBadge from "../components/CategoryBadge";
 import FilterButton from "../components/FilterButton"
 import vanListings from "../data/vanListings.js"
+import VanListingCard from "../components/VanListingCard.jsx";
 
 function VansPage(){
     const [filters, setFilters] = useState([]);
+    const filteredListings = filters.length === 0 
+        ? vanListings 
+        : vanListings.filter(listing => filters.includes(listing.category));
 
     function toggleFilters(filter){
         setFilters(prevFilters => {
@@ -35,6 +38,9 @@ function VansPage(){
                 >Clear filters</button>
             </div>
             
+            <section className="van-listing-section">
+                {filteredListings.map(listing => <VanListingCard key={listing.id} listing={listing}/>)}
+            </section>
             
         </main>
     )

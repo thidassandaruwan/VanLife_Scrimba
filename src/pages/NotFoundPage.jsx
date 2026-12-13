@@ -1,0 +1,7 @@
+function NotFoundPage(){
+    return (
+        <h1>Page you are looking for does not exist</h1>
+    )
+}
+
+export default NotFoundPage;

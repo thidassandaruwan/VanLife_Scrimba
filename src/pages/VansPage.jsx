@@ -1,13 +1,45 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FilterButton from "../components/FilterButton"
-import vanListings from "../data/vanListings.js"
 import VanListingCard from "../components/VanListingCard.jsx";
+import Loading from "../components/Loading.jsx";
+import "../utils/server.js"
+import ErrorMessage from "../components/ErrorMessage.jsx";
 
 function VansPage(){
     const [filters, setFilters] = useState([]);
+    const [vanListings, setVanListings] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState(null);
     const filteredListings = filters.length === 0 
         ? vanListings 
         : vanListings.filter(listing => filters.includes(listing.category));
+
+
+    useEffect(() => {
+        async function getListings() {
+            try{
+                const response = await fetch("api/vans/");
+            
+                if (!response.ok){
+                    throw new Error(`HTTP Error!, Error loading vanlistings! Status: ${response.status}`)
+                }
+
+                const responseData = await response.json();
+                const vansData = responseData.vans;
+
+                setVanListings(vansData);
+            }
+            catch(error){
+                console.log(error);
+                setError(error)
+            }
+            finally{
+                setIsLoading(false)
+            }
+        }
+
+        getListings();
+    }, [])
 
     function toggleFilters(filter){
         setFilters(prevFilters => {
@@ -17,6 +49,14 @@ function VansPage(){
             
             return [...prevFilters, filter];
         })
+    }
+
+    if (isLoading){
+        return <Loading/>
+    }
+    
+    if (error){
+        return <ErrorMessage error={`Error : An error occured when loading vanlistings. Please try again later!`}/>
     }
 
     return (

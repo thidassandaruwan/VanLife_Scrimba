@@ -57,6 +57,19 @@ a{
     color: #FFFFFF;
 }
 
+/* Loading component */
+.loading-placeholder{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ErrorMessage component */
+.error-message{
+    padding: 20px;
+}
+
 /* ########################################## */
 
 /* ############################### */

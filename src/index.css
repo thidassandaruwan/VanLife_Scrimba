@@ -79,6 +79,7 @@ a{
     padding: 10px 20px;
     align-content: center;
     background-color: #FFF7ED;
+    border-bottom: solid #FF8C38;
 }
 
 .logo-text{
@@ -145,7 +146,6 @@ a{
     justify-content: center;
     align-items: center;
     color: #AAAAAA;
-
 }
 
 .footer-text{
@@ -286,18 +286,12 @@ a{
 /* ###################################### */
 /* vans page */
 .vanspage{
-    padding: 10px 10px 30px 10px;
+    padding: 20px;
 }
 
 @media (min-width: 768px){
     .vanspage{
-        padding: 0px 100px;
-    }
-}
-
-@media (min-width: 768px){
-    .vanpage-title{
-        margin-top: 20px;
+        padding: 40px 100px;
     }
 }
 
@@ -402,7 +396,15 @@ a{
 }
 
 .van-listing-card{
-    padding-bottom: 15px;
+    text-decoration: none;
+    color: #161616;
+    padding: 5px 5px 15px 5px;
+    border-radius: 8px;
+}
+
+.van-listing-card:hover{
+    box-shadow: 0 2px 8px #E17653;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-img{

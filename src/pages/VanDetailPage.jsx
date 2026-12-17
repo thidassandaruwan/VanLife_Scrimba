@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router"
+import { Link, useParams } from "react-router"
 import Loading from "../components/Loading";
 import ErrorMessage from "../components/ErrorMessage";
+import CategoryBadge from "../components/CategoryBadge";
 
 function VanDetailPage(){
     const [vanDetails, setVanDetails] = useState(null)
@@ -12,14 +13,14 @@ function VanDetailPage(){
     useEffect(() => {
         async function loadVanDetails() {
             try{
-                const response = await fetch(`api/vans/${id}`);
+                const response = await fetch(`/api/vans/${id}`);
                 if (!response.ok){
-                    throw new Error("Error occured while fetching van details", error);
+                    throw new Error(`Error occured while fetching van details. Status : ${ response.status}`);
                 }
 
                 const responseData = await response.json();
 
-                console.log(responseData)
+                setVanDetails(responseData.vans);
             }
             catch(error){
                 console.log("An error occured when loading van details", error);
@@ -29,7 +30,9 @@ function VanDetailPage(){
                 setIsLoading(false);
             }
         }
-    })
+
+        loadVanDetails();
+    }, [id])
 
 
     if (isLoading){
@@ -42,7 +45,22 @@ function VanDetailPage(){
 
     return (
         <main className="main van-detail-page">
-            
+            <Link className="back-to-vans" to="/vans">
+                {"<- Back to all vans"}
+            </Link>
+
+            <div className="van-detail-style-wrapper">
+                <div className="van-detail-img-container">
+                    <img className="van-detail-img" src={vanDetails.img.imageUrl} alt={vanDetails.img.alt} />
+                </div>
+                <div className="van-detail-container">
+                    <CategoryBadge varient={vanDetails.type}/>
+                    <h1 className="van-detail-title">{vanDetails.name}</h1>
+                    <p className="van-detail-price">{`$${vanDetails.price}/day`}</p>
+                    <p className="van-detail-description">{vanDetails.description}</p>
+                    <button className="btn btn-large btn-primary rent-van-btn">Rent this van</button>
+                </div>
+            </div>
         </main>
     )
 }

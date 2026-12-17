@@ -3,11 +3,14 @@ import CategoryBadge from "../components/CategoryBadge";
 
 function VanListingCard({listing}){
     return(
-        <Link to={`/vans/${listing.id}`}>
+        <Link 
+            to={`/vans/${listing.id}`} 
+            aria-label={`Listing title ${listing.name}, priced at $${listing.price} a day. Click to view more details`}
+            >
             <div className="van-listing-card">
                 <img className="card-img" src={listing.img.imageUrl} alt={listing.img.alt} />
                 <div className="card-title-row">
-                    <h2 className="card-title">{listing.name}</h2>
+                    <p className="card-title">{listing.name}</p>
                     <p className="rate-details">
                         <span>{listing.price}</span>
                         <span>/day</span>

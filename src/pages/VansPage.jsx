@@ -12,8 +12,7 @@ function VansPage(){
     const [error, setError] = useState(null);
     const filteredListings = filters.length === 0 
         ? vanListings 
-        : vanListings.filter(listing => filters.includes(listing.category));
-
+        : vanListings.filter(listing => filters.includes(listing.type));
 
     useEffect(() => {
         async function getListings() {

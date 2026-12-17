@@ -11,8 +11,6 @@ function FilterButton({varient, isSelected, toggleFilters}){
 
     function handlButtonClick(){
         toggleFilters(varient);
-        console.log("button is clicked")
-        console.log("button state is ", isSelected)
     }
 
     return (

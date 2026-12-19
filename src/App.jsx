@@ -2,22 +2,23 @@ import { Routes, Route } from "react-router";
 
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
+import CustomerLayout from "./layouts/CustomerLayout";
 import VansPage from "./pages/VansPage";
 import VanDetailPage from "./pages/VanDetailPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 function App(){
     return(
         <>
-            <Header/>
             <Routes>
-                <Route path="/" element={<HomePage/>}/>
-                <Route path="/about" element={<AboutPage/>}/>
-                <Route path="/vans" element={<VansPage/>}/>
-                <Route path="/vans/:id" element={<VanDetailPage/>}/>
+                <Route element={<CustomerLayout/>}>
+                    <Route path="/" element={<HomePage/>}/>
+                    <Route path="/about" element={<AboutPage/>}/>
+                    <Route path="/vans" element={<VansPage/>}/>
+                    <Route path="/vans/:id" element={<VanDetailPage/>}/>
+                </Route>
+                <Route path="/404-test" element={<NotFoundPage/>}/>
             </Routes>
-            <Footer/>
         </>
     )
 }

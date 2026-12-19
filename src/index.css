@@ -181,6 +181,17 @@ a{
 
 
 /* ###################################### */
+/* 404 page */
+.not-found-page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.not-found-page > h1{
+    text-align: center;
+}
+
 /* Home page */
 .homepage{
     background-image: url("./assets/mountain-background.png");
@@ -304,7 +315,7 @@ a{
 
 @media (min-width: 768px){
     .vanspage{
-        padding: 40px 100px;
+        padding: 40px 50px;
     }
 }
 
@@ -409,9 +420,10 @@ a{
 }
 
 .van-listing-card{
+    background-color: #FFEAD0;
     text-decoration: none;
     color: #161616;
-    padding: 5px 5px 15px 5px;
+    padding: 10px 10px 20px 10px;
     border-radius: 8px;
 }
 

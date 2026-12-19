@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import FilterButton from "../components/FilterButton"
-import VanListingCard from "../components/VanListingCard.jsx";
-import Loading from "../components/Loading.jsx";
-import "../utils/server.js"
-import ErrorMessage from "../components/ErrorMessage.jsx";
+import FilterButton from "../../components/vans/FilterButton.jsx"
+import VanListingCard from "../../components/vans/VanListingCard.jsx";
+import Loading from "../../components/Loading.jsx";
+import "../../utils/server.js"
+import ErrorMessage from "../../components/ErrorMessage.jsx";
 
 function VansPage(){
     const [filters, setFilters] = useState([]);

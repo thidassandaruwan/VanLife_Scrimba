@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import CategoryBadge from "../components/CategoryBadge";
+import CategoryBadge from "../CategoryBadge";
 
 function VanListingCard({listing}){
     return(

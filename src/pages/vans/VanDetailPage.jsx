@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router"
-import Loading from "../components/Loading";
-import ErrorMessage from "../components/ErrorMessage";
-import CategoryBadge from "../components/CategoryBadge";
+import Loading from "../../components/Loading";
+import ErrorMessage from "../../components/ErrorMessage";
+import CategoryBadge from "../../components/CategoryBadge";
 
 function VanDetailPage(){
     const [vanDetails, setVanDetails] = useState(null)

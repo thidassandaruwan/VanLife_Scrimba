@@ -1,20 +1,23 @@
-import {NavLink} from "react-router";
+import { Link, useLocation } from "react-router";
+import NavBar from "./NavBar";
 
 function Header(){
+    const location = useLocation();
+    const isHostPath = (location.pathname === "/host") || (location.pathname.startsWith("/host/"));
+
+    const navLinks = [
+        {text : "Vans", url : "/vans", end : false},
+        {text : "About", url : "/about", end : false}
+    ]
+
+    if (isHostPath){
+        navLinks.unshift({text : "Host", url : "/host", end : false});
+    }
+
     return (
         <header className="header">
-            <nav className="navbar">
-                <NavLink to="/" className="logo-text"> #VANLIFE </NavLink>
-
-                <ul className="nav-links">
-                    <li>
-                        <NavLink to="/about"> About </NavLink>
-                    </li>
-                    <li>
-                        <NavLink to="vans"> Vans </NavLink>
-                    </li>
-                </ul>
-            </nav>
+            <Link to="/" className="logo-text"> #VANLIFE </Link>
+            <NavBar navLinks={navLinks}/>            
         </header>
     )
 }

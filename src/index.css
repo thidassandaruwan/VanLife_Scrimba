@@ -70,40 +70,9 @@ a{
     color: #FFFFFF;
 }
 
-/* Loading component */
-.loading-placeholder{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-
-/* ErrorMessage component */
-.error-message{
-    padding: 20px;
-}
-
-/* ########################################## */
-
-/* ############################### */
-/* Header */
-.header{
-    min-height: 100px;
-    padding: 10px 20px;
-    align-content: center;
-    background-color: #FFF7ED;
-    border-bottom: solid #FF8C38;
-}
-
-.logo-text{
-    font-weight: bold;
-    font-size: 1.5rem;
-    color: #000000;
-}
-
+/* NavBar */
 .navbar{
     display: flex;
-    justify-content: space-between;
 }
 
 .nav-links{
@@ -131,6 +100,40 @@ a{
     color: #161616;
     text-decoration: underline;
     text-underline-offset: 5px;
+}
+
+
+/* Loading component */
+.loading-placeholder{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ErrorMessage component */
+.error-message{
+    padding: 20px;
+}
+
+/* ########################################## */
+
+/* ############################### */
+/* Header */
+.header{
+    min-height: 100px;
+    padding: 10px 20px;
+    align-content: center;
+    background-color: #FFF7ED;
+    border-bottom: solid #FF8C38;
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo-text{
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #000000;
 }
 
 @media (min-width: 768px) {

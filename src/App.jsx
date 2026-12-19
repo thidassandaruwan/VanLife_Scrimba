@@ -6,6 +6,8 @@ import CustomerLayout from "./layouts/CustomerLayout";
 import VansPage from "./pages/vans/VansPage";
 import VanDetailPage from "./pages/vans/VanDetailPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import HostLayout from "./layouts/HostLayout";
+import DashBoard from "./pages/host/Dashboard";
 
 function App(){
     return(
@@ -17,7 +19,10 @@ function App(){
                     <Route path="/vans" element={<VansPage/>}/>
                     <Route path="/vans/:id" element={<VanDetailPage/>}/>
                 </Route>
-                <Route path="/404-test" element={<NotFoundPage/>}/>
+                <Route element={<HostLayout/>}>
+                    <Route path="/host" element={<DashBoard/>}/>
+                </Route>
+                <Route path="*" element={<NotFoundPage/>}/>
             </Routes>
         </>
     )

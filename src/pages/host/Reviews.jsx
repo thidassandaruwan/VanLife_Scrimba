@@ -1,4 +1,4 @@
-function Review(){
+function Reviews(){
     return (
         <>
             <h1>this is review pannel</h1>
@@ -6,4 +6,4 @@ function Review(){
     )
 }
 
-export default Review;
+export default Reviews;

@@ -10,6 +10,8 @@ function VansPage(){
     const [vanListings, setVanListings] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    // use search params instead
     const filteredListings = filters.length === 0 
         ? vanListings 
         : vanListings.filter(listing => filters.includes(listing.type));

@@ -31,6 +31,11 @@ a{
     text-decoration: none;
 }
 
+a:hover{
+    text-decoration: underline;
+}
+
+
 /* ########################################## */
 /* COMPONENTS */
 
@@ -540,3 +545,136 @@ a{
 
 }
 /* ###################################### */
+/* HOST */
+.hostNavbar{
+    margin-top: 20px;
+}
+
+@media (min-width:768px){
+    .hostNavbar{
+        margin-top: 20px;
+        margin-left: 100px;
+    }
+}
+
+/* ###################################### */
+/* HOST / Dashboard */
+
+/* all dahboard section side paddings */
+.welcome-section,
+.review-section,
+.dashboard-vans-section{
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.welcome-section{
+    margin-top: 20px;
+    background-color: #FFEAD0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.welcome-section > div > h1{
+    font-size: 2.5rem;
+}
+
+.welcome-section > div > h2{
+    font-weight: normal;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.welcome-section > div > p{
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 2rem;
+}
+
+.welcome-section > div > a{
+
+}
+
+.review-section{
+    background-color: #FFDDB2;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.review-section> h2{
+    font-size: 1.5rem;
+}
+
+.review-section> a{
+
+}
+
+.dashboard-vans-section{
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.dashboard-vans-section > .title-row{
+    display: flex;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.dashboard-vans-section > .title-row > h2{
+
+}
+
+.dashboard-vans-section > .title-row > a{
+
+}
+
+.listed-vans{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vancard-long{
+    display: flex;
+    align-items: center;
+    background-color: #FFFFFF;
+    padding: 10px;
+    padding-right: 20px;
+}
+
+.vancard-long > img{
+    width: 80px;
+    border-radius: 5px;
+}
+
+.vancard-long-details{
+    margin-left: 40px;
+}   
+
+.vancard-long-details > h3{
+
+}
+
+.vancard-long-details > p{
+
+}
+
+.vancard-long > a{
+    margin-left: auto;
+}
+
+@media (min-width:768px){
+    /* side padding for wider screens */
+    .welcome-section,
+    .review-section,
+    .dashboard-vans-section{
+        padding-left: 100px;
+        padding-right: 100px;
+    }
+}

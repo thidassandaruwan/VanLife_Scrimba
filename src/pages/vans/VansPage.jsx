@@ -47,7 +47,7 @@ function VansPage(){
                 prevParams.delete("type");
                 return prevParams;
             }
-            
+
             prevParams.set("type", value);
             return prevParams;
         })
@@ -81,7 +81,7 @@ function VansPage(){
             </div>
             
             <section className="van-listing-section">
-                {filteredListings.map(listing => <VanListingCard key={listing.id} listing={listing}/>)}
+                {filteredListings.map(listing => <VanListingCard key={listing.id} listing={listing} queryParams={{search : searchParams.toString()}}/>)}
             </section>
             
         </main>

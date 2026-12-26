@@ -137,6 +137,7 @@ a:hover{
     border-bottom: solid #FF8C38;
     display: flex;
     justify-content: space-between;
+    align-items: center;
 }
 
 .logo-text{

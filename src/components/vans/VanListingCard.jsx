@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 import CategoryBadge from "../CategoryBadge";
 
-function VanListingCard({listing}){
+function VanListingCard({listing, queryParams}){
     return(
         <Link 
             to={`/vans/${listing.id}`} 
+            state={queryParams}
             aria-label={`Listing title ${listing.name}, priced at $${listing.price} a day. Click to view more details`}
             >
             <div className="van-listing-card">

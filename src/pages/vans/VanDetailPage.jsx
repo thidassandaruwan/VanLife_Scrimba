@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router"
+import { Link, useLocation, useParams } from "react-router"
 import Loading from "../../components/Loading";
 import ErrorMessage from "../../components/ErrorMessage";
 import CategoryBadge from "../../components/CategoryBadge";
@@ -9,6 +9,12 @@ function VanDetailPage(){
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
     const {id} = useParams();
+    // grabbing the typeFilers from the parent page
+    const location = useLocation(); 
+    const queryParamString = location.state?.search || "";
+    const queryParams = queryParamString ? Object.fromEntries(new URLSearchParams(queryParamString)) : {};
+
+    const backBtnText = queryParams.type ? `Back to ${queryParams.type} vans` : `Back to all vans`;
 
     useEffect(() => {
         async function loadVanDetails() {
@@ -45,8 +51,12 @@ function VanDetailPage(){
 
     return (
         <main className="main van-detail-page">
-            <Link className="back-to-vans" to="/vans">
-                {"<- Back to all vans"}
+            <Link 
+                className="back-to-vans" 
+                to={`..?${queryParamString}`}
+                relative="path"
+            >
+                {`<- ${backBtnText}`}
             </Link>
 
             <div className="van-detail-style-wrapper">

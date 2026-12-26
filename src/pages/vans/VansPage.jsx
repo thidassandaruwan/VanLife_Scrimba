@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import FilterButton from "../../components/vans/FilterButton.jsx"
 import VanListingCard from "../../components/vans/VanListingCard.jsx";
 import Loading from "../../components/Loading.jsx";
@@ -6,15 +7,13 @@ import "../../utils/server.js"
 import ErrorMessage from "../../components/ErrorMessage.jsx";
 
 function VansPage(){
-    const [filters, setFilters] = useState([]);
     const [vanListings, setVanListings] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [searchParams, setSearchParams] = useSearchParams();
 
-    // use search params instead
-    const filteredListings = filters.length === 0 
-        ? vanListings 
-        : vanListings.filter(listing => filters.includes(listing.type));
+    const typeFilter = searchParams.get("type");
+    const filteredListings = typeFilter ?  vanListings.filter(van => van.type === typeFilter) : vanListings;
 
     useEffect(() => {
         async function getListings() {
@@ -42,13 +41,15 @@ function VansPage(){
         getListings();
     }, [])
 
-    function toggleFilters(filter){
-        setFilters(prevFilters => {
-            if (prevFilters.includes(filter)){
-                return prevFilters.filter(prevFilter => prevFilter !== filter);
+    function filterResults(value){
+        setSearchParams(prevParams => {
+            if (!value){
+                prevParams.delete("type");
+                return prevParams;
             }
             
-            return [...prevFilters, filter];
+            prevParams.set("type", value);
+            return prevParams;
         })
     }
 
@@ -68,14 +69,14 @@ function VansPage(){
                     ["simple", "luxury", "rugged"].map((filter, index) => <FilterButton
                         key={index}
                         varient={filter} 
-                        toggleFilters={toggleFilters} 
-                        isSelected={filters.includes(filter)}
+                        onClick={filterResults}
+                        isSelected={typeFilter === filter}
                     />)
                 }
 
                 <button
                     className="clear-filters-btn"
-                    onClick={() => setFilters([])}
+                    onClick={() => filterResults(null)}
                 >Clear filters</button>
             </div>
             

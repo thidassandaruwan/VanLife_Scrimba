@@ -1,4 +1,4 @@
-function FilterButton({varient, isSelected, toggleFilters}){
+function FilterButton({varient, isSelected, onClick}){
     const categories = {
         "simple" : {text : "Simple", styleClass : "filter-btn-orange"},
         "luxury" : {text : "Luxury", styleClass : "filter-btn-black"},
@@ -9,15 +9,12 @@ function FilterButton({varient, isSelected, toggleFilters}){
         throw new Error("Invalid varient value for FilterButton. FilterButton expects(simple, rugged, luxury) as varient values");
     }
 
-    function handlButtonClick(){
-        toggleFilters(varient);
-    }
 
     return (
         <button
             className={`btn filter-btn ${categories[varient].styleClass}`}
             aria-pressed={isSelected}
-            onClick={handlButtonClick}
+            onClick={() => onClick(varient)}
         >{categories[varient].text}</button>
     )
 }

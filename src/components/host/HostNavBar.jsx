@@ -8,7 +8,7 @@ function HostNavBar(){
         {text : "Reviews", url : "/host/reviews", end : false}
     ]
 
-    return <NavBar navLinks={navLinks}/>
+    return <NavBar className={'hostNavbar'} navLinks={navLinks}/>
 }
 
 export default HostNavBar;

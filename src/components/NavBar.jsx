@@ -1,12 +1,12 @@
 import { NavLink } from "react-router";
 
-function NavBar({navLinks}){
+function NavBar({className, navLinks}){
     if (!navLinks){
         throw new Error("NavBar component expects a list of objects for navigation. Ex : [{text : 'Home', url : '/home', end : true}]")
     }
 
     return (
-        <nav className="navbar">
+        <nav className={`navbar ${className? className : ""}`}>
             <ul className="nav-links">
                 {
                     navLinks.map((navLink) => {

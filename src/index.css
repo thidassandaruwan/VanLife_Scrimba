@@ -594,10 +594,6 @@ a:hover{
     font-size: 2rem;
 }
 
-.welcome-section > div > a{
-
-}
-
 .review-section{
     background-color: #FFDDB2;
     padding-top: 30px;
@@ -610,9 +606,6 @@ a:hover{
     font-size: 1.5rem;
 }
 
-.review-section> a{
-
-}
 
 .dashboard-vans-section{
     margin-top: 15px;
@@ -624,14 +617,6 @@ a:hover{
     justify-content: space-between;
     padding-top: 20px;
     padding-bottom: 20px;
-}
-
-.dashboard-vans-section > .title-row > h2{
-
-}
-
-.dashboard-vans-section > .title-row > a{
-
 }
 
 .listed-vans{
@@ -656,14 +641,6 @@ a:hover{
 .vancard-long-details{
     margin-left: 40px;
 }   
-
-.vancard-long-details > h3{
-
-}
-
-.vancard-long-details > p{
-
-}
 
 .vancard-long > a{
     margin-left: auto;
